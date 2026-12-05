@@ -134,7 +134,7 @@
   addEventListener('pointerleave', resetTilt);
   addEventListener('pointerup', (e) => { if (e.pointerType === 'touch') resetTilt(); });
 
-  /* ---------- 5. MUSIC: optional assets/music.m4a ---------- */
+  /* ---------- 5. MUSIC: optional assets/music.mp3 ---------- */
   const bgm = $('#bgm');
   let on = false;
   function startMusic() {
