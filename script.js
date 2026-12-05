@@ -92,6 +92,7 @@
   function openInvitation() {
     if (state !== 'closed' || busy) return;
     busy = true; state = 'opening'; clearTimers();
+    startMusic();
     const r = seal.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2, 110);       // step 1: seal breaks, gold burst
     seal.classList.add('break');
@@ -101,7 +102,6 @@
       stage.classList.add('revealed'); state = 'open'; busy = false;
       replay.hidden = false; replay.focus({ preventScroll: true });
     });
-    startMusic();
   }
 
   function closeInvitation() {
@@ -136,15 +136,16 @@
 
   /* ---------- 5. MUSIC: optional assets/music.mp3 ---------- */
   const bgm = $('#bgm');
-  let on = false, musicStarted = false;
+  let musicStarted = false, musicAttempting = false;
   function startMusic() {
-    if (musicStarted) return;
-    musicStarted = true;
-    on = true;
-    bgm.play().catch(() => { on = false; });
+    if (musicStarted || musicAttempting) return;
+    musicAttempting = true;
+    bgm.play().then(() => {
+      musicStarted = true;
+      musicAttempting = false;
+    }).catch((error) => {
+      musicAttempting = false;
+      console.error('Invitation music could not be played.', error);
+    });
   }
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && on) bgm.pause();
-    else if (on && !bgm.ended) bgm.play().catch(() => { on = false; });
-  });
 })();
