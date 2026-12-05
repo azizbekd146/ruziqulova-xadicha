@@ -137,8 +137,8 @@
   /* ---------- 5. MUSIC: optional assets/music.mp3 ---------- */
   const bgm = $('#bgm');
   let musicStarted = false, musicAttempting = false;
-  function startMusic() {
-    if (musicStarted || musicAttempting) return;
+  function playMusic() {
+    if (musicAttempting || bgm.ended) return;
     musicAttempting = true;
     bgm.play().then(() => {
       musicStarted = true;
@@ -148,4 +148,10 @@
       console.error('Invitation music could not be played.', error);
     });
   }
+  function startMusic() {
+    if (!musicStarted) playMusic();
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && musicStarted && bgm.paused && !bgm.ended) playMusic();
+  });
 })();
