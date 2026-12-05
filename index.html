@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Xadicha — Qizlar bazmi</title>
+  <meta name="theme-color" content="#3d0412">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- Fonts (fallbacks are set in CSS, so the page still works offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Great+Vibes&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Shared SVG gradients + reusable bow symbols (referenced with <use>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="pk" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fde4ea"/><stop offset=".6" stop-color="#f2adc0"/><stop offset="1" stop-color="#e48aa4"/></radialGradient>
+    <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d77f"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#9c7a1c"/></linearGradient>
+    <linearGradient id="wn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a2142"/><stop offset=".55" stop-color="#5c0a1e"/><stop offset="1" stop-color="#3d0412"/></linearGradient>
+    <linearGradient id="rp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde0e8"/><stop offset="1" stop-color="#e8a0b8"/></linearGradient>
+    <linearGradient id="hr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d1634"/><stop offset="1" stop-color="#3d0412"/></linearGradient>
+    <symbol id="bw" viewBox="0 0 200 140">
+      <path d="M96 74 L66 138 L88 126 L100 140 L108 78Z" fill="url(#wn)"/><path d="M104 74 L134 138 L112 126 L100 140 L92 78Z" fill="url(#wn)" opacity=".9"/>
+      <path d="M100 70C62 8 2 6 8 58c4 40 54 50 92 12Z" fill="url(#wn)"/><path d="M100 70c38-62 98-64 92-12-4 40-54 50-92 12Z" fill="url(#wn)"/>
+      <path d="M96 70C66 38 34 30 18 50M104 70c30-32 62-40 78-20" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+      <ellipse cx="100" cy="70" rx="14" ry="16" fill="url(#wn)" stroke="#fff" stroke-opacity=".3"/>
+    </symbol>
+    <symbol id="bp" viewBox="0 0 200 140">
+      <path d="M96 74 L66 138 L88 126 L100 140 L108 78Z" fill="url(#rp)"/><path d="M104 74 L134 138 L112 126 L100 140 L92 78Z" fill="url(#rp)"/>
+      <path d="M100 70C62 8 2 6 8 58c4 40 54 50 92 12Z" fill="url(#rp)" stroke="#d98aa0" stroke-width="2"/><path d="M100 70c38-62 98-64 92-12-4 40-54 50-92 12Z" fill="url(#rp)" stroke="#d98aa0" stroke-width="2"/>
+      <ellipse cx="100" cy="70" rx="14" ry="16" fill="url(#rp)" stroke="#d98aa0" stroke-width="2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main class="stage" id="stage">
+  <div class="tilt" id="tilt">
+
+    <!-- ================= THE INVITATION CARD ================= -->
+    <article class="card" id="card" aria-label="Taklifnoma">
+      <div class="satin"></div>
+      <div class="frame"></div>
+
+      <!-- floral corners (roses are generated in script.js) -->
+      <div class="rose" style="--s:50;left:-9cqw;top:-8cqw;--r:10deg"></div>
+      <div class="rose" style="--s:38;left:24cqw;top:-15cqw;--r:-20deg"></div>
+      <div class="rose" style="--s:36;left:-12cqw;top:28cqw;--r:40deg"></div>
+      <div class="gyp" data-n="26" style="left:0;top:8cqw;width:34cqw;height:38cqw"></div>
+      <div class="rose" style="--s:44;right:-12cqw;bottom:-10cqw;--r:-15deg"></div>
+      <div class="rose" style="--s:32;right:22cqw;bottom:-13cqw;--r:30deg"></div>
+      <div class="rose" style="--s:30;right:-8cqw;bottom:24cqw;--r:70deg"></div>
+      <div class="gyp" data-n="30" style="right:0;bottom:2cqw;width:34cqw;height:44cqw"></div>
+
+      <!-- ribbons -->
+      <svg class="bow b-tr" viewBox="0 0 200 140"><use href="#bw"/></svg>
+      <svg class="bow b-bl" viewBox="0 0 200 140"><use href="#bw"/></svg>
+
+      <!-- the girl -->
+      <svg class="girl" viewBox="0 0 220 320" aria-hidden="true">
+        <path d="M110 18C52 18 34 80 40 140c-9 50 5 100 30 135 10-18 20-4 30-24 12 22 25 6 35 18 15-18 25-6 40-38 20-40 15-110 0-150C165 42 140 18 110 18Z" fill="url(#hr)"/>
+        <g fill="none" stroke="#a02a4a" stroke-opacity=".45" stroke-width="2"><path d="M70 60c-10 40 8 70-4 120"/><path d="M96 50c-8 50 10 90-2 160"/><path d="M130 52c10 50-8 90 4 150"/><path d="M158 70c10 40-6 80 6 130"/></g>
+        <path d="M62 150C40 148 32 192 58 198l26-16Z" fill="url(#wn)"/><path d="M158 150c22-2 30 42 4 48l-26-16Z" fill="url(#wn)"/>
+        <path d="M66 152c20-12 68-12 88 0l22 170H44Z" fill="url(#wn)" opacity=".92"/>
+        <path d="M44 322c30-60 100-60 132 0Z" fill="#7d1634" opacity=".55"/>
+        <use href="#bp" x="116" y="38" width="76" height="54" transform="rotate(18 150 62)"/>
+        <g class="bq"><path d="M40 200l22 40M56 196l10 44" stroke="#8a3a50" stroke-width="3" fill="none"/>
+          <g fill="url(#pk)" stroke="#d3708f" stroke-width="1"><circle cx="30" cy="182" r="13"/><circle cx="52" cy="170" r="14"/><circle cx="72" cy="186" r="12"/><circle cx="46" cy="198" r="12"/><circle cx="20" cy="204" r="10"/></g>
+          <g fill="#fff"><circle cx="30" cy="182" r="3"/><circle cx="52" cy="170" r="3"/><circle cx="72" cy="186" r="3"/><circle cx="46" cy="198" r="3"/></g></g>
+      </svg>
+
+      <svg class="crown" data-s style="--i:0" viewBox="0 0 200 110" aria-hidden="true">
+        <path d="M20 98 12 40l40 24 24-44 24 38 24-38 24 44 40-24-8 58Z" fill="url(#gd)" stroke="#9c7a1c" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M22 86h156" stroke="#9c7a1c" stroke-width="3"/>
+        <path d="M40 78c14-6 22-14 28-28M160 78c-14-6-22-14-28-28M100 46v32M86 74c8-4 20-4 28 0" fill="none" stroke="#fff6c8" stroke-width="2" stroke-linecap="round"/>
+        <g fill="#fff"><circle cx="12" cy="40" r="5"/><circle cx="188" cy="40" r="5"/><circle cx="76" cy="20" r="5"/><circle cx="124" cy="20" r="5"/><circle cx="100" cy="30" r="6"/></g>
+        <g fill="#f2adc0"><circle cx="60" cy="92" r="4"/><circle cx="100" cy="92" r="4"/><circle cx="140" cy="92" r="4"/></g>
+      </svg>
+
+      <div class="badge" data-s style="--i:1">Assalomu alaykum,<br>hurmatli aziz mehmonimiz!<br>Sizni qizlar bazmiga taklif qilamiz.</div>
+
+      <h1 class="name" data-s style="--i:2">Xadicha</h1>
+
+      <div class="divider" data-s style="--i:3"><i></i><svg viewBox="0 0 200 140"><use href="#bw"/></svg><i></i></div>
+
+      <ul class="rows">
+        <li class="row" data-s style="--i:4">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#5c0a1e" stroke-width="3" stroke-linecap="round"><rect x="5" y="9" width="38" height="34" rx="5"/><path d="M5 19h38M15 4v9M33 4v9"/><g fill="#5c0a1e" stroke="none"><rect x="12" y="25" width="5" height="5"/><rect x="21.5" y="25" width="5" height="5"/><rect x="31" y="25" width="5" height="5"/><rect x="12" y="34" width="5" height="5"/><rect x="21.5" y="34" width="5" height="5"/></g></svg>
+          <span>12-dekabr</span></li>
+        <li class="row" data-s style="--i:5">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#5c0a1e" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="19"/><path d="M24 12v13l8 6"/></svg>
+          <span>Soat 10:00</span></li>
+        <li class="row" data-s style="--i:6">
+          <svg viewBox="0 0 48 48" fill="#5c0a1e"><path d="M24 3C15 3 9 10 9 18c0 11 15 27 15 27s15-16 15-27C39 10 33 3 24 3Zm0 21a6 6 0 1 1 0-12 6 6 0 0 1 0 12Z"/></svg>
+          <span>Grand Almaz</span></li>
+      </ul>
+      <svg class="heart h1" viewBox="0 0 24 24" fill="none" stroke="#5c0a1e" stroke-width="1.6"><path d="M12 21C4 14 3 9.500 6 6.500 8.500 4.500 11 6 12 8c1-2 3.500-3.500 6-1.500 3 3 2 7.500-6 14.500Z"/></svg>
+
+      <div class="plaque" data-s style="--i:7"><span>Ro‘ziqulovlar oilasi</span></div>
+
+      <div class="divider d2" data-s style="--i:8"><i></i><svg viewBox="0 0 24 24" fill="#fbe3e8" stroke="#5c0a1e" stroke-width="1.6"><path d="M12 21C4 14 3 9.500 6 6.500 8.500 4.500 11 6 12 8c1-2 3.500-3.500 6-1.500 3 3 2 7.500-6 14.500Z"/></svg><i></i></div>
+
+      <p class="closing" data-s style="--i:9">Sizning ishtirokingiz biz uchun muhim</p>
+      <div class="orn" data-s style="--i:10"><i></i><b>✦</b><i></i></div>
+
+      <span class="tw" style="left:15cqw;top:62cqw"></span><span class="tw" style="right:10cqw;top:88cqw;animation-delay:-1s"></span>
+      <span class="tw" style="right:9cqw;top:55cqw;animation-delay:-2s"></span><span class="tw" style="left:72cqw;top:14cqw;animation-delay:-.6s"></span>
+      <div class="glare"></div>
+    </article>
+
+    <!-- ================= THE CLOSED COVER (velvet curtains + seal) ================= -->
+    <div class="cover" id="cover">
+      <div class="curtain cl"></div>
+      <div class="curtain cr"></div>
+      <svg class="cover-crown" viewBox="0 0 200 110" aria-hidden="true"><path d="M20 98 12 40l40 24 24-44 24 38 24-38 24 44 40-24-8 58Z" fill="url(#gd)" stroke="#9c7a1c" stroke-width="2"/><g fill="#fff"><circle cx="12" cy="40" r="5"/><circle cx="188" cy="40" r="5"/><circle cx="76" cy="20" r="5"/><circle cx="124" cy="20" r="5"/></g></svg>
+      <button class="seal" id="seal" aria-label="Taklifnomani ochish"><span>X</span></button>
+      <p class="hint" id="hint">Taklifnomani ochish</p>
+    </div>
+  </div>
+</main>
+
+<div class="controls">
+<button id="replay" class="pill" hidden>Qayta yopish</button>
+</div>
+
+<audio id="bgm" src="assets/music.m4a" loop preload="auto" autoplay></audio>
+<script src="script.js"></script>
+</body>
+</html>
