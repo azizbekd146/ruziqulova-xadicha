@@ -136,15 +136,15 @@
 
   /* ---------- 5. MUSIC: optional assets/music.mp3 ---------- */
   const bgm = $('#bgm');
-  let on = false;
+  let on = false, musicStarted = false;
   function startMusic() {
-    if (on && !bgm.paused) return;
+    if (musicStarted) return;
+    musicStarted = true;
     on = true;
     bgm.play().catch(() => { on = false; });
   }
-  startMusic();
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && on) bgm.pause();
-    else if (on) bgm.play().catch(() => { on = false; });
+    else if (on && !bgm.ended) bgm.play().catch(() => { on = false; });
   });
 })();
